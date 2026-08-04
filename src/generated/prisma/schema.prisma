@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model City {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  airports  Airport[]
+
+  @@map("Cities")
+}
+
+model Airport {
+  id        Int      @id @default(autoincrement())
+  name      String
+  address   String?
+  cityId    Int
+  city      City     @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("Airports")
+}
+
+model Airplane {
+  id          Int      @id @default(autoincrement())
+  modelNumber String
+  capacity    Int      @default(200)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("airplanes")
+}
+
+model Flight {
+  id                 Int      @id @default(autoincrement())
+  flightNumber       String   @unique
+  airplaneId         Int
+  departureAirportId Int
+  arrivalAirportId   Int
+  arrivalTime        DateTime
+  departureTime      DateTime
+  price              Int
+  boardingGate       String
+  totalSeat          Int
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("Flights")
+}

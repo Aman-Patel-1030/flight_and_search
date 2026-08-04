@@ -1,0 +1,27 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const city_controller_1 = __importDefault(require("../../controllers/city-controller"));
+const airport_controller_1 = __importDefault(require("../../controllers/airport-controller"));
+const flight_controller_1 = __importDefault(require("../../controllers/flight-controller"));
+const index_1 = require("../../middlewares/index");
+const router = express_1.default.Router();
+router.post("/city/", city_controller_1.default.create);
+router.get("/city/:id", city_controller_1.default.get);
+router.delete("/city/:id", city_controller_1.default.destroy);
+router.get("/city/", city_controller_1.default.getAllCities);
+router.patch("/city/:id", city_controller_1.default.update);
+router.post("/city/bulk", city_controller_1.default.createManyCities);
+router.post("/airport/", airport_controller_1.default.create);
+router.get("/airport/:id", airport_controller_1.default.get);
+router.get("/airport/", airport_controller_1.default.getAllAirport);
+router.delete("/airport/:id", airport_controller_1.default.destroy);
+router.patch("/airport/:id", airport_controller_1.default.update);
+router.post("/flights", index_1.flightMiddleware.validateCreateFlight, flight_controller_1.default.create);
+router.get("/flights", flight_controller_1.default.getAll);
+router.get("/flights/:id", flight_controller_1.default.get);
+router.patch("/flights/:id", flight_controller_1.default.update);
+exports.default = router;
